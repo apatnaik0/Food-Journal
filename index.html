@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anish's personal food log</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Anish's Personal Food Log</p>
+        <h1>Food Journal</h1>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Journal filters">
+        <div class="tabs" role="tablist" aria-label="Filter entries">
+          <button class="tab active" type="button" data-filter="all">All</button>
+          <button class="tab" type="button" data-filter="cooked">Cooked</button>
+          <button class="tab" type="button" data-filter="outside">Ate Outside</button>
+          <button class="tab" type="button" data-filter="unsorted">Unsorted</button>
+        </div>
+        <p class="count" id="entryCount"></p>
+      </section>
+
+      <section class="photo-grid" id="photoGrid" aria-live="polite"></section>
+    </main>
+
+    <dialog class="entry-dialog" id="entryDialog">
+      <div class="entry-form">
+        <div class="dialog-image-wrap">
+          <img id="dialogImage" alt="">
+        </div>
+
+        <div class="entry-fields">
+          <div class="dialog-header">
+            <div>
+              <p class="eyebrow" id="dialogImageName"></p>
+              <h2 id="dialogTitle">Journal Entry</h2>
+            </div>
+            <button class="icon-button" id="closeDialog" type="button" aria-label="Close">x</button>
+          </div>
+
+          <section class="detail-block">
+            <span class="detail-label">Title</span>
+            <p id="titleText"></p>
+          </section>
+
+          <section class="detail-block">
+            <span class="detail-label">Date</span>
+            <p id="dateText"></p>
+          </section>
+
+          <section class="detail-block">
+            <span class="detail-label">Category</span>
+            <p id="categoryText"></p>
+          </section>
+
+          <section class="detail-block">
+            <span class="detail-label">Restaurant or context</span>
+            <p id="placeText"></p>
+          </section>
+
+          <section class="detail-block notes-detail">
+            <span class="detail-label">Notes</span>
+            <p id="notesText"></p>
+          </section>
+
+          <section class="detail-block">
+            <span class="detail-label">Tags</span>
+            <p id="tagsText"></p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
