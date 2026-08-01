@@ -1,13 +1,8 @@
-const IMAGE_COUNT = 127;
-const imagePaths = Array.from({ length: IMAGE_COUNT }, (_, index) => {
-  const number = String(index + 1).padStart(3, "0");
-  return `images/food-webp/food-${number}.webp`;
-});
-
 const state = {
   activeFilter: "all",
   activeImage: null,
   entries: {},
+  imagePaths: [],
 };
 
 const grid = document.querySelector("#photoGrid");
@@ -51,7 +46,7 @@ async function loadEntries() {
 }
 
 function renderGrid() {
-  const visibleImages = imagePaths
+  const visibleImages = state.imagePaths
     .filter((path) => {
       const category = state.entries[path]?.category || "unsorted";
       return state.activeFilter === "all" || category === state.activeFilter;
@@ -160,6 +155,7 @@ function escapeHtml(value) {
 
 async function init() {
   state.entries = await loadEntries();
+  state.imagePaths = Object.keys(state.entries);
   renderGrid();
 }
 
